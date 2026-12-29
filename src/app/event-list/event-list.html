@@ -1,0 +1,35 @@
+<div class="intro">
+  <span class="label">Student association &nbsp; / &nbsp; February 2027</span>
+  <h1>Campus events<span>.</span></h1>
+</div>
+<div class="filters">
+  <div class="choices" role="group" aria-label="Category">
+    @for (option of categories; track option) {
+      <button [attr.aria-pressed]="category() === option" (click)="category.set(option)">
+        {{ option }}
+      </button>
+    }
+  </div>
+  <button
+    class="saved"
+    [attr.aria-pressed]="onlyFavorites()"
+    (click)="onlyFavorites.set(!onlyFavorites())"
+  >
+    ♥ &nbsp; Favorites ({{ favorites.count() }})
+  </button>
+</div>
+<section aria-label="Events">
+  @for (event of visible(); track event.id) {
+    <app-event-card
+      [event]="event"
+      [favorite]="favorites.ids().includes(event.id)"
+      (favoriteChange)="toggleFavorite($event)"
+    />
+  } @empty {
+    <div class="empty">
+      <h2>No events available</h2>
+      <p>Try another category or add an event to your favorites.</p>
+      <button (click)="reset()">Show all events</button>
+    </div>
+  }
+</section>

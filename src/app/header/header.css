@@ -1,0 +1,35 @@
+header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+nav,
+.logo {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 3vw, 38px);
+}
+nav {
+  height: 76px;
+}
+.logo {
+  margin-right: auto;
+  font-size: clamp(19px, 4vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  gap: 7px;
+}
+.logo span {
+  background: var(--blue);
+  color: white;
+  border-radius: 10px;
+  width: 35px;
+  line-height: 35px;
+  text-align: center;
+  font-size: 25px;
+}
+.current {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 9px;
+  text-decoration-thickness: 3px;
+}

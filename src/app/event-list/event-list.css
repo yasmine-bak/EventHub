@@ -1,0 +1,40 @@
+.filters,
+.choices {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.filters {
+  justify-content: space-between;
+  margin-bottom: 26px;
+  gap: 14px;
+}
+[aria-pressed='true'] {
+  background: #191d33;
+  color: white;
+  border-color: #191d33;
+}
+.saved {
+  color: var(--blue);
+  border-color: #c4caff;
+}
+.saved[aria-pressed='true'] {
+  background: var(--blue);
+  color: white;
+}
+section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 24px;
+}
+app-event-card {
+  max-width: 460px;
+}
+.empty {
+  text-align: center;
+  padding: 50px 10px;
+  grid-column: 1/-1;
+}
+h1 span {
+  color: var(--blue);
+}
